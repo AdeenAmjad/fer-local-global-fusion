@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.pth
+data/
+*.csv.gz
+fer2013.csv
+.ipynb_checkpoints/
