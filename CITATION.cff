@@ -14,5 +14,7 @@ authors:
     given-names: Salman
   - family-names: Jameel
     given-names: Muhammad
+  - family-names: Akmal
+    given-names: Muhammad
 license: MIT
 repository-code: "https://github.com/AdeenAmjad/fer-local-global-fusion"
