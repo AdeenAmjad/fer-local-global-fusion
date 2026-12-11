@@ -1,33 +1,29 @@
-# Local–Global Fusion of EfficientNet and Vision Transformer for Facial Emotion Recognition
+# Train Apart, Decide Together: Decoupled Decision-Level Fusion of EfficientNet and ViT for FER
 
 Code, results and analysis for the paper
 
-> **Local–Global Fusion of EfficientNet and Vision Transformer for Facial Emotion Recognition: Decision-Level versus Feature-Level Integration**
+> **Train Apart, Decide Together: Decoupled Decision-Level Fusion of EfficientNet and Vision Transformer for Facial Emotion Recognition**
 > Aleena Jamil, Muhammad Waqas, Adeen Amjad, Zainab Shahid, Muhammad Jameel, Salman Ali.
 > Department of Computer Science, University of Sahiwal, Pakistan. *Submitted to the Journal of Visual Communication and Image Representation.*
 
-![Architecture](figures/fig_architecture.png)
+![Decoupled fusion](figures/fig_architecture_v2.png)
 
 ## Summary
 
-We pair an ImageNet-pre-trained **EfficientNet-B0** (local stream) with a **ViT-B/16** (global stream) and compare two ways of combining them under one matched protocol on FER-2013:
+CNN + ViT hybrids for FER are usually trained jointly. On FER-2013, EfficientNet-B0 reaches its best validation loss after 3–5 epochs and ViT-B/16 after 26–38, so a jointly trained model stops while its ViT is under-trained: inside a joint late-fusion model the ViT head reaches only 51.0% test accuracy (66.0% when trained alone).
 
-* **Feature-level fusion:** 1280-d + 768-d embeddings are concatenated and classified by one head.
-* **Decision-level (late) fusion, proposed:** each stream has its own head and loss (`CE_E + CE_V`), and the two softmax outputs are averaged at inference.
+**Decoupled decision-level fusion** trains each stream separately to its own early-stopping point and averages their class probabilities. Same inference cost, no new hyperparameters.
 
-The two streams disagree on 28.2% of test images, and an oracle combining them would reach 77.6%. Late fusion exploits this complementarity better than feature concatenation.
-
-| Model (FER-2013 PrivateTest) | Accuracy (%) | Macro-F1 (%) | Cohen's κ |
+| FER-2013 PrivateTest (3 seeds) | Accuracy (%) | Macro-F1 (%) | Cohen's κ |
 |---|---|---|---|
-| CNN (from scratch) | 68.10 | 65.60 | 0.614 |
-| VGG16 | 67.37 | 63.28 | 0.605 |
-| ResNet50 | 68.49 | 63.77 | 0.618 |
-| EfficientNet-B0 | 67.51 | 62.00 | 0.607 |
-| ViT-B/16 | 66.98 | 64.85 | 0.601 |
-| Feature-level fusion (3 seeds) | 68.60 ± 1.23 | 64.10 ± 2.35 | 0.620 |
-| **Late fusion (3 seeds)** | **69.47 ± 0.91** | **67.88 ± 1.69** | **0.630** |
+| ViT-B/16 | 65.98 ± 0.90 | 62.99 ± 1.30 | 0.588 |
+| EfficientNet-B0 | 68.59 ± 1.23 | 64.68 ± 2.76 | 0.620 |
+| Joint feature-level fusion | 68.60 ± 1.23 | 64.10 ± 2.35 | 0.620 |
+| Joint late fusion | 69.57 ± 0.60 | 67.52 ± 1.39 | 0.631 |
+| **Decoupled fusion** | **70.33 ± 1.73** | 67.23 ± 2.85 | **0.641** |
+| Decoupled fusion + flip TTA | 70.47 ± 1.61 | 67.48 ± 2.72 | 0.643 |
 
-Late fusion raises the mean F1 of the rare *Disgust* class from 46.8% to 70.0%. Significance is tested with exact McNemar tests and Holm correction (`results/tables/mcnemar_holm.csv`).
+On the 2,196 test images whose FER-2013 and FER+ labels agree, decoupled fusion reaches 87.3%. Full results, McNemar tests (Holm-corrected), fusion rules and FER+ results are in `results/tables_revision/`.
 
 ## Dataset
 
@@ -38,6 +34,15 @@ FER-2013 (Goodfellow et al., 2013): 35,887 grey-scale 48×48 faces, 7 classes.
 * `kaggle/cell1_setup.py` checks the file's MD5 (`f8428a1edbd21e88f42c73edd2a14f95`) to confirm that it is the original release.
 
 The dataset is not redistributed here; please download it from the official page and accept its terms.
+
+## Reproducing the revision analyses (no GPU)
+
+```bash
+python analysis/analysis_revision.py   # decoupled fusion, stream diagnostics, fusion rules, label noise, FER+
+```
+`results/runs_revision/<run>/probs.npz` holds validation and test class probabilities (and flipped-test probabilities) of every revision run; for joint late fusion they are stored per stream. `data/fer2013new.csv` is Microsoft's FER+ label file (MIT licence, see `data/FERPlus_LICENSE.txt`).
+
+To re-train the revision runs on Kaggle: `python src/run_revision.py --fer fer2013.csv --ferplus data/fer2013new.csv --group N` (groups 1–4).
 
 ## Repository structure
 

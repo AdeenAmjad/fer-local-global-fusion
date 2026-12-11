@@ -5,40 +5,36 @@ from fer_lib import Config, train_and_evaluate, load_dataset, TimeBudgetExceeded
 
 L = dict(model="fusion", late_fusion=True)
 RUNS = {
-    # FER-2013: late fusion re-run with saved probabilities (s42 keeps its checkpoint for attention maps)
+    # Group 1 (done): joint late fusion on FER-2013 with saved probabilities, first FER+ runs
     "fer_late_s42": dict(dataset="fer2013", seed=42, keep_ckpt=True, **L),
     "fer_late_s43": dict(dataset="fer2013", seed=43, **L),
     "fer_late_s44": dict(dataset="fer2013", seed=44, **L),
-    # FER-2013: ablations of the proposed late-fusion model
-    "fer_late_noaug": dict(dataset="fer2013", no_augment=True, **L),
-    "fer_late_bn": dict(dataset="fer2013", bn_instead_of_dropout=True, **L),
-    "fer_late_effrand": dict(dataset="fer2013", eff_random_init=True, **L),
-    "fer_late_vitrand": dict(dataset="fer2013", vit_random_init=True, **L),
-    # FER+ (8 classes, majority vote): second benchmark
     "fp_late_s42": dict(dataset="ferplus", seed=42, **L),
-    "fp_late_s43": dict(dataset="ferplus", seed=43, **L),
-    "fp_late_s44": dict(dataset="ferplus", seed=44, **L),
     "fp_feat_s42": dict(dataset="ferplus", model="fusion", seed=42),
-    "fp_feat_s43": dict(dataset="ferplus", model="fusion", seed=43),
-    "fp_feat_s44": dict(dataset="ferplus", model="fusion", seed=44),
-    "fp_effnet_s42": dict(dataset="ferplus", model="effnet_b0"),
-    "fp_vit_s42": dict(dataset="ferplus", model="vit_b16"),
-    "fp_resnet50_s42": dict(dataset="ferplus", model="resnet50"),
-    # FER-2013: extra seeds for the strongest baseline and the two streams (optional)
+    # Streams trained separately, each to its own early-stopping point (decoupled decision-level fusion)
+    "fer_effnet_s42": dict(dataset="fer2013", model="effnet_b0", seed=42, keep_ckpt=True),
     "fer_effnet_s43": dict(dataset="fer2013", model="effnet_b0", seed=43),
     "fer_effnet_s44": dict(dataset="fer2013", model="effnet_b0", seed=44),
-    "fer_resnet50_s43": dict(dataset="fer2013", model="resnet50", seed=43),
-    "fer_resnet50_s44": dict(dataset="fer2013", model="resnet50", seed=44),
+    "fer_vit_s42": dict(dataset="fer2013", model="vit_b16", seed=42, keep_ckpt=True),
     "fer_vit_s43": dict(dataset="fer2013", model="vit_b16", seed=43),
     "fer_vit_s44": dict(dataset="fer2013", model="vit_b16", seed=44),
+    "fp_effnet_s42": dict(dataset="ferplus", model="effnet_b0", seed=42),
+    "fp_effnet_s43": dict(dataset="ferplus", model="effnet_b0", seed=43),
+    "fp_effnet_s44": dict(dataset="ferplus", model="effnet_b0", seed=44),
+    "fp_vit_s42": dict(dataset="ferplus", model="vit_b16", seed=42),
+    "fp_vit_s43": dict(dataset="ferplus", model="vit_b16", seed=43),
+    "fp_vit_s44": dict(dataset="ferplus", model="vit_b16", seed=44),
+    # FER+ joint fusion, remaining seeds
+    "fp_late_s43": dict(dataset="ferplus", seed=43, **L),
+    "fp_late_s44": dict(dataset="ferplus", seed=44, **L),
+    "fp_feat_s43": dict(dataset="ferplus", model="fusion", seed=43),
+    "fp_feat_s44": dict(dataset="ferplus", model="fusion", seed=44),
 }
-GROUPS = {  # each group fits in one 12-hour Kaggle session on a T4 (estimates in hours)
-    1: ["fer_late_s42", "fer_late_s43", "fer_late_s44", "fp_late_s42", "fp_feat_s42"],        # ~9.0
-    2: ["fp_late_s43", "fp_late_s44", "fp_feat_s43", "fp_feat_s44", "fp_effnet_s42",
-        "fp_resnet50_s42", "fer_late_noaug"],                                                  # ~8.9
-    3: ["fp_vit_s42", "fer_late_vitrand", "fer_late_effrand", "fer_late_bn"],                 # ~8.9
-    4: ["fer_effnet_s43", "fer_effnet_s44", "fer_resnet50_s43", "fer_resnet50_s44",
-        "fer_vit_s43", "fer_vit_s44"],                                                         # ~8.2 (optional)
+GROUPS = {  # hours on one T4
+    1: ["fer_late_s42", "fer_late_s43", "fer_late_s44", "fp_late_s42", "fp_feat_s42"],              # done
+    2: ["fer_effnet_s42", "fer_effnet_s43", "fer_effnet_s44", "fer_vit_s42", "fer_vit_s43"],          # ~7.5 (pilot)
+    3: ["fer_vit_s44", "fp_effnet_s42", "fp_effnet_s43", "fp_effnet_s44", "fp_vit_s42", "fp_vit_s43"],  # ~10.5
+    4: ["fp_vit_s44", "fp_late_s43", "fp_late_s44", "fp_feat_s43", "fp_feat_s44"],                   # ~9.3
 }
 
 ap = argparse.ArgumentParser()

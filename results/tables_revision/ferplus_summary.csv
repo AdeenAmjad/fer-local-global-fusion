@@ -1,0 +1,9 @@
+,acc,acc,acc,f1,f1,f1,prec,prec,prec,rec,rec,rec,kappa,kappa,kappa
+,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count
+model,,,,,,,,,,,,,,,
+Decoupled fusion,85.427,,1,67.682,,1,81.084,,1,64.454,,1,0.808,,1
+Decoupled fusion + TTA,85.871,,1,68.493,,1,81.886,,1,64.752,,1,0.814,,1
+EfficientNet-B0,83.738,0.107,3,60.668,2.203,3,66.1,5.091,3,59.001,1.48,3,0.786,0.001,3
+Feature fusion,84.212,,1,62.954,,1,66.155,,1,61.547,,1,0.791,,1
+Joint late fusion,83.768,0.084,2,64.671,3.292,2,73.901,5.845,2,61.611,2.985,2,0.786,0.002,2
+ViT-B/16,83.442,,1,65.351,,1,72.411,,1,63.115,,1,0.782,,1
