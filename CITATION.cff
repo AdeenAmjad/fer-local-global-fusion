@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper below."
 title: "Local-Global Fusion of EfficientNet and Vision Transformer for Facial Emotion Recognition: Decision-Level versus Feature-Level Integration"
 authors:
-  - family-names: Jamil
-    given-names: Aleena
   - family-names: Waqas
     given-names: Muhammad
-  - family-names: Amjad
-    given-names: Adeen
+  - family-names: Jamil
+    given-names: Aleena
   - family-names: Shahid
     given-names: Zainab
+  - family-names: Amjad
+    given-names: Adeen
   - family-names: Jameel
     given-names: Muhammad
   - family-names: Ali

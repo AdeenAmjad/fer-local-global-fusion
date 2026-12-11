@@ -3,7 +3,7 @@
 Code, results and analysis for the paper
 
 > **Train Apart, Decide Together: Decoupled Decision-Level Fusion of EfficientNet and Vision Transformer for Facial Emotion Recognition**
-> Aleena Jamil, Muhammad Waqas, Adeen Amjad, Zainab Shahid, Muhammad Jameel, Salman Ali.
+> Muhammad Waqas, Aleena Jamil, Zainab Shahid, Adeen Amjad, Muhammad Jameel, Salman Ali.
 > Department of Computer Science, University of Sahiwal, Pakistan. *Submitted to the Journal of Visual Communication and Image Representation.*
 
 ![Decoupled fusion](figures/fig_architecture_v2.png)
