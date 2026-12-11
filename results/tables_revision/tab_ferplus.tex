@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & $n$ & Accuracy & Macro-F1 & Macro-P & Macro-R \\
+\midrule
+EfficientNet-B0 & 3 & 83.74$\pm$0.11 & 60.67$\pm$2.20 & 66.10$\pm$5.09 & 59.00$\pm$1.48 \\
+ViT-B/16 & 3 & 82.16$\pm$1.29 & 65.02$\pm$2.62 & 74.57$\pm$2.52 & 61.98$\pm$2.80 \\
+Feature fusion & 2 & 83.84$\pm$0.52 & 61.22$\pm$2.45 & 65.97$\pm$0.26 & 59.96$\pm$2.24 \\
+Joint late fusion & 2 & 83.77$\pm$0.08 & 64.67$\pm$3.29 & 73.90$\pm$5.84 & 61.61$\pm$2.98 \\
+Decoupled fusion & 3 & 85.03$\pm$0.36 & 66.90$\pm$1.08 & 82.02$\pm$2.76 & 63.27$\pm$1.41 \\
+Decoupled fusion + flip TTA & 3 & \textbf{85.61$\pm$0.25} & \textbf{67.32$\pm$1.75} & 82.40$\pm$4.39 & 63.51$\pm$1.60 \\
+\bottomrule
+\end{tabular}
